@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Stroke Classification & Information</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 80%;
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e74c3c;
+        }
+        h1 {
+            color: #e74c3c;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .info-section {
+            background: #fef5f5;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #e74c3c;
+        }
+        .fact-box {
+            background: #ffebee;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #c0392b;
+        }
+        .upload-area {
+            text-align: center;
+            padding: 25px;
+            border: 2px dashed #e74c3c;
+            border-radius: 8px;
+            margin: 30px 0;
+            background: #fff9f9;
+        }
+        .stroke-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .stroke-type {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-top: 3px solid #e74c3c;
+        }
+        .stroke-type h4 {
+            color: #e74c3c;
+            margin-top: 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .report {
+            margin-top: 30px;
+            padding: 25px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+        .symptoms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .symptom-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 3px solid #e74c3c;
+        }
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 15px;
+            }
+            .stroke-types, .symptoms-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Brain Stroke Classification & Information</h1>
+            <p>Early detection can save lives - Know the signs and act FAST</p>
+        </header>
+
+        <div class="info-section">
+            <h2>Understanding Stroke</h2>
+            <p>A stroke occurs when blood flow to the brain is interrupted, depriving brain tissue of oxygen and nutrients. Within minutes, brain cells begin to die. Stroke is a medical emergency that requires immediate treatment to minimize brain damage and potential complications.</p>
+            
+            <div class="fact-box">
+                <h3>Did You Know?</h3>
+                <p>Stroke is the 2nd leading cause of death worldwide and a major cause of disability. Every 40 seconds, someone in the U.S. has a stroke, and every 4 minutes, someone dies from one.</p>
+            </div>
+            
+            <h3>Recognize the Signs - Act F.A.S.T.</h3>
+            <div class="symptoms-grid">
+                <div class="symptom-card">
+                    <h4>Face Drooping</h4>
+                    <p>Does one side of the face droop or is it numb? Ask the person to smile.</p>
+                </div>
+                <div class="symptom-card">
+                    <h4>Arm Weakness</h4>
+                    <p>Is one arm weak or numb? Ask the person to raise both arms.</p>
+                </div>
+                <div class="symptom-card">
+                    <h4>Speech Difficulty</h4>
+                    <p>Is speech slurred or hard to understand? Ask them to repeat a simple sentence.</p>
+                </div>
+                <div class="symptom-card">
+                    <h4>Time to Call</h4>
+                    <p>If any of these signs are present, call emergency services immediately.</p>
+                </div>
+            </div>
+            
+            <h3>Types of Stroke</h3>
+            <div class="stroke-types">
+                <div class="stroke-type">
+                    <h4>Ischemic Stroke</h4>
+                    <p>Accounts for 87% of strokes. Caused by a blockage in an artery supplying blood to the brain.</p>
+                </div>
+                <div class="stroke-type">
+                    <h4>Hemorrhagic Stroke</h4>
+                    <p>Caused by a blood vessel rupture in the brain, leading to bleeding.</p>
+                </div>
+                <div class="stroke-type">
+                    <h4>Transient Ischemic Attack (TIA)</h4>
+                    <p>"Mini-stroke" with temporary symptoms that don't cause permanent damage.</p>
+                </div>
+            </div>
+            
+            <h3>Risk Factors</h3>
+            <ul>
+                <li><strong>Uncontrollable:</strong> Age (55+), family history, gender (men higher risk), prior stroke/TIA</li>
+                <li><strong>Medical:</strong> High blood pressure, diabetes, high cholesterol, heart disease</li>
+                <li><strong>Lifestyle:</strong> Smoking, obesity, physical inactivity, heavy alcohol use</li>
+            </ul>
+            
+            <h3>Emergency Treatment Options</h3>
+            <ul>
+                <li><strong>Ischemic Stroke:</strong> Clot-busting drugs (tPA), mechanical thrombectomy</li>
+                <li><strong>Hemorrhagic Stroke:</strong> Surgery to repair blood vessels, control bleeding</li>
+                <li><strong>Rehabilitation:</strong> Physical, occupational, and speech therapy post-stroke</li>
+            </ul>
+        </div>
+        
+        <div class="upload-area">
+            <h2>Upload Brain Scan for Analysis</h2>
+            <p>Our AI system can help detect stroke indicators in CT or MRI scans</p>
+            <form action="/" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" accept="image/*" required>
+                <button type="submit">Upload and Analyze</button>
+            </form>
+        </div>
+
+        {% if prediction is not none %}
+        <div class="report">
+            <h2 style="color: #e74c3c;">Analysis Result: {{ prediction }}</h2>
+            {% if image_path %}
+                <img src="{{ image_path }}" alt="Uploaded Brain Scan">
+            {% endif %}
+            
+            <h3>Patient Details for Report:</h3>
+            <form id="report-form">
+                <label>Full Name:</label>
+                <input type="text" id="name" required>
+                
+                <label>Age:</label>
+                <input type="number" id="age" required>
+
+                <label>Blood Group:</label>
+                <select id="blood_group" required>
+                    <option value="">Select Blood Type</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                </select>
+
+                <label>Timestamp:</label>
+                <input type="text" id="timestamp" readonly>
+
+                <button type="button" onclick="downloadReport()">Download Medical Report</button>
+                <button type="button" onclick="window.print()">Print Report</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Set current timestamp
+        document.getElementById("timestamp").value = new Date().toLocaleString();
+        
+        // Enhanced download function
+        function downloadReport() {
+            const name = document.getElementById("name").value;
+            const age = document.getElementById("age").value;
+            const bloodGroup = document.getElementById("blood_group").value;
+            
+            if (!name || !age || !bloodGroup) {
+                alert("Please complete all patient details before downloading.");
+                return;
+            }
+
+            const reportData = {
+                name: name,
+                age: age,
+                bloodGroup: bloodGroup,
+                timestamp: document.getElementById("timestamp").value,
+                prediction: "{{ prediction }}",
+                imagePath: "{{ image_path }}"
+            };
+
+            // Show loading state
+            const btn = document.querySelector('#report-form button[onclick="downloadReport()"]');
+            btn.innerHTML = 'Generating Report...';
+            btn.disabled = true;
+
+            fetch('/download_report', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(reportData)
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Network error');
+                return response.blob();
+            })
+            .then(blob => {
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Stroke_Report_${name.replace(/ /g,'_')}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to generate report. Please try again.');
+            })
+            .finally(() => {
+                btn.innerHTML = 'Download Medical Report';
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>

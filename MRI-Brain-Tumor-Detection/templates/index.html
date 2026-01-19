@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Brain Tumor Classification & Information</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            width: 80%;
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.1);
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+        .info-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #007bff;
+        }
+        .info-section h2 {
+            color: #007bff;
+            margin-top: 0;
+        }
+        .fact-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #0056b3;
+        }
+        img {
+            max-width: 300px;
+            margin-top: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .report {
+            margin-top: 20px;
+            text-align: left;
+            padding: 20px;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 5px;
+        }
+        input, button, select {
+            margin: 10px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .upload-area {
+            text-align: center;
+            padding: 20px;
+            border: 2px dashed #007bff;
+            border-radius: 8px;
+            margin: 20px 0;
+            background: #f8f9fa;
+        }
+        .tumor-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .tumor-type {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .tumor-type h4 {
+            color: #007bff;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="color: #007bff;">Brain Tumor Classification & Information</h1>
+        
+        <div class="info-section">
+            <h2>Understanding Brain Tumors</h2>
+            <p>A brain tumor is a mass or growth of abnormal cells in your brain. Many different types of brain tumors exist. Some brain tumors are noncancerous (benign), and some brain tumors are cancerous (malignant). Brain tumors can begin in your brain (primary brain tumors), or cancer can begin in other parts of your body and spread to your brain (secondary, or metastatic, brain tumors).</p>
+            
+            <div class="fact-box">
+                <h3>Did You Know?</h3>
+                <p>Brain tumors are the second most common cancer in children (after leukemia) and the second fastest growing cause of cancer death among those over age 65.</p>
+            </div>
+            
+            <h3>Common Symptoms</h3>
+            <ul>
+                <li>Headaches that gradually become more frequent and severe</li>
+                <li>Unexplained nausea or vomiting</li>
+                <li>Vision problems, such as blurred vision or loss of peripheral vision</li>
+                <li>Gradual loss of sensation or movement in an arm or leg</li>
+                <li>Difficulty with balance</li>
+                <li>Speech difficulties</li>
+                <li>Personality or behavior changes</li>
+            </ul>
+            
+            <h3>Main Types of Brain Tumors</h3>
+            <div class="tumor-types">
+                <div class="tumor-type">
+                    <h4>Gliomas</h4>
+                    <p>These tumors begin in the brain or spinal cord and include astrocytomas, ependymomas and oligodendrogliomas.</p>
+                </div>
+                <div class="tumor-type">
+                    <h4>Meningiomas</h4>
+                    <p>A tumor that arises from the membranes surrounding the brain and spinal cord. Most are benign.</p>
+                </div>
+                <div class="tumor-type">
+                    <h4>Pituitary Adenomas</h4>
+                    <p>These develop in the pituitary gland and can affect pituitary hormones with effects throughout the body.</p>
+                </div>
+            </div>
+            
+            <h3>Treatment Options</h3>
+            <p>Treatment for a brain tumor depends on the type, size and location of the tumor, as well as your overall health. Options typically include:</p>
+            <ul>
+                <li><strong>Surgery:</strong> Complete or partial removal of the tumor</li>
+                <li><strong>Radiation therapy:</strong> Using high-energy beams to kill tumor cells</li>
+                <li><strong>Chemotherapy:</strong> Using drugs to kill tumor cells</li>
+                <li><strong>Targeted drug therapy:</strong> Focuses on specific abnormalities in cancer cells</li>
+                <li><strong>Immunotherapy:</strong> Uses your immune system to fight cancer</li>
+            </ul>
+        </div>
+        
+        <div class="upload-area">
+            <h2>Upload Your Brain Scan for Analysis</h2>
+            <p>Our advanced AI system can help classify brain tumors from MRI or CT scans.</p>
+            <input type="file" id="uploadFile" accept="image/*">
+            <button onclick="uploadImage()">Upload and Predict</button>
+        </div>
+
+        <div class="report">
+            <h2 id="prediction" style="color: #007bff;"></h2>
+            <img id="uploadedImage" src="" alt="Uploaded Image">
+            
+            <h3>Enter Your Details:</h3>
+            <form id="report-form">
+                <label>Name:</label>
+                <input type="text" id="name" required><br>
+                
+                <label>Age:</label>
+                <input type="number" id="age" required><br>
+
+                <label>Blood Group:</label>
+                <select id="blood_group" required>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                </select><br>
+
+                <label>Time:</label>
+                <input type="text" id="timestamp" readonly><br>
+
+                <button type="button" onclick="downloadReport()">Download Full Report</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("timestamp").value = new Date().toLocaleString();
+
+        function uploadImage() {
+            const fileInput = document.getElementById('uploadFile');
+            const file = fileInput.files[0];
+            if (!file) {
+                alert('Please select an image to upload.');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            fetch('/upload-image', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('uploadedImage').src = URL.createObjectURL(file);
+                document.getElementById('prediction').innerText = 'Prediction: ' + data.predicted_label;
+            })
+            .catch(error => console.error('Error:', error));
+        }
+
+        function downloadReport() {
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+            let bloodGroup = document.getElementById("blood_group").value;
+            let timestamp = document.getElementById("timestamp").value;
+
+            if (!name || !age || !bloodGroup) {
+                alert("Please fill all details before downloading.");
+                return;
+            }
+
+            let reportData = {
+                name: name,
+                age: age,
+                bloodGroup: bloodGroup,
+                timestamp: timestamp,
+                prediction: document.getElementById('prediction').innerText.split(": ")[1]
+            };
+
+            fetch('/download_report', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(reportData)
+            })
+            .then(response => response.blob())
+            .then(blob => {
+                let link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = "brain_tumor_report.pdf";
+                link.click();
+            })
+            .catch(error => console.error('Error:', error));
+        }
+    </script>
+</body>
+</html>
